@@ -1,0 +1,62 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* border: 1px solid; */
+}
+
+main {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 70vh;
+    width: 100%;
+}
+
+.display {
+    width: 50vh;
+    height: 50vh;
+    border: 1px solid;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+
+}
+
+.tile {
+    border: 1px solid;
+    background-color: white;
+    overflow: hidden;
+}
+
+.tile:hover {
+    background-color: rgb(250, 235, 235);
+}
+
+.tile:disabled {
+    color: black;
+}
+
+.player {
+    border: 1px solid;
+    width: 15vw;
+    height: 30vw;
+    max-width: 150px;
+    max-height: 300px;
+    border-radius: 10px;
+    overflow: auto;
+   
+}
+.one {
+    border: 1px solid;
+    /* align-self: flex-start;  */
+}
+
+.two {
+    border: 1px solid;
+    /* align-self: flex-end; */
+}
