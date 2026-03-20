@@ -1,12 +1,55 @@
+const main = document.querySelector('main');
+const form = document.querySelector('form');
 const tile = document.querySelectorAll('.tile');
-const markOne = document.querySelectorAll('.mark-o');
-const markTwo = document.querySelectorAll('.mark-t');
+const dialogTile = document.querySelectorAll('.dialog-tile');
+const markOne = document.querySelector('.mark-o');
+const markTwo = document.querySelector('.mark-t');
+const scoreOne = document.querySelector('.score-o');
+const scoreTwo = document.querySelector('.score-t');
 const endGameModal = document.querySelector('.display-winner');
 const gameResult = document.querySelector('.game-result');
 const scoreOneDisplay = document.querySelector('.p-one-score');
 const scoreTwoDisplay = document.querySelector('.p-two-score');
 const playAgain = document.querySelector('.play-again');
+const playerOneDisplay = document.querySelector('.one');
+const playerTwoDisplay = document.querySelector('.two');
+const startGame = document.querySelector('.start-game');
+const restartGame = document.querySelector('.restart');
+const nameOne = document.querySelector('#name-one');
+const nameTwo = document.querySelector('#name-two');
+const playerOneSmallHeader = document.querySelector('.p-one-name');
+const playerTwoSmallHeader = document.querySelector('.p-two-name');
 
+const nameBoxOne = document.querySelector('.name-box-one');
+const nameBoxTwo = document.querySelector('.name-box-two');
+const playerOneHeader = document.querySelector('.player-one');
+const playerTwoHeader = document.querySelector('.player-two');
+const editIconOne = document.querySelector('.edit-icon-one');
+const editIconTwo = document.querySelector('.edit-icon-two');
+
+const playerInputOne = document.querySelector('.player-input-one');
+const playerInputTwo = document.querySelector('.player-input-two');
+const nameInputOne = document.querySelector('.input-name-one');
+const nameInputTwo = document.querySelector('.input-name-two');
+const closeIconOne = document.querySelector('.close-icon-one');
+const closeIconTwo = document.querySelector('.close-icon-two');
+const checkIconOne = document.querySelector('.check-icon-one');
+const checkIconTwo = document.querySelector('.check-icon-two');
+
+
+
+
+
+//Trigger Game Start
+form.addEventListener('submit', (e)=> {
+    e.preventDefault();
+    Game.startTheGame(0);
+})
+
+//Restart Game Clicked
+restartGame.addEventListener('click', ()=>{
+    Game.startTheGame();
+})
 
 //Detect Tile Input
 tile.forEach((button, i) => {
@@ -16,7 +59,52 @@ tile.forEach((button, i) => {
 })
 
 //Player
-const Player = (myMark, score) => {
+const Player = (myMark, score, id) => {
+    let name;
+
+    function setName(newName){
+        name = newName;
+    }
+
+    function getName(){
+        return name;
+    }
+
+    function inputName(){
+        if(!id) {
+            nameBoxOne.classList.add('hidden');
+            playerInputOne.classList.remove('hidden');
+            nameInputOne.value = playerOneHeader.textContent;
+        } else {
+            nameBoxTwo.classList.add('hidden');
+            playerInputTwo.classList.remove('hidden');
+            nameInputTwo.value = playerTwoHeader.textContent;
+        }
+    }
+
+    function setNewName(){
+        if(!id){
+            name = nameInputOne.value;
+            playerOneHeader.textContent = name;
+            playerInputOne.classList.add('hidden');
+            nameBoxOne.classList.remove('hidden');
+        } else {
+            name = nameInputTwo.value;
+            playerTwoHeader.textContent = name;
+            playerInputTwo.classList.add('hidden');
+            nameBoxTwo.classList.remove('hidden');
+        }
+    };
+
+    function closeNameInput(){
+        if(!id){
+            playerInputOne.classList.add('hidden');
+            nameBoxOne.classList.remove('hidden');
+        } else {
+            playerInputTwo.classList.add('hidden');
+            nameBoxTwo.classList.remove('hidden');
+        }
+    }
     function changeMyMark() {
         if(myMark === 'X') {
             myMark = 'O';
@@ -25,65 +113,114 @@ const Player = (myMark, score) => {
         }
     }
 
-    function upMyScore() {
-        score++;
-    }
-
+    function upMyScore() {score++};
     function getScore() {return score};
     function getMark() {return myMark};
-
-    return {getScore, getMark, changeMyMark, upMyScore};
+    function selectMyself() {!id ? playerOneDisplay.classList.add('selected') : playerTwoDisplay.classList.add('selected')};
+    function deselectMyself() {!id ? playerOneDisplay.classList.remove('selected') : playerTwoDisplay.classList.remove('selected')};
+    return {getScore, getMark, changeMyMark, upMyScore, selectMyself, deselectMyself, inputName, setNewName, closeNameInput, setName, getName};
 }
-
+    //Declare two player objects
+    const playerOne = Player('X', 0, 0);
+    const playerTwo = Player('O', 0, 1);
 //Game
 const Game = (()=>{
-    const playerOne = Player('X', 0);
-    const playerTwo = Player('O', 0);
-    let gameNumber = 1;
-    let winner;
+    let currentPlayer = playerOne;
+    let startingPlayer = playerOne;
+    
+    function startTheGame(set=1) {
+        if(!set){
+            playerOne.setName(nameOne.value ? nameOne.value : 'Player 1');
+            playerTwo.setName(nameTwo.value ? nameTwo.value : 'Player 2');
+        }
+        playerOneHeader.textContent = playerOne.getName();
+        playerTwoHeader.textContent = playerTwo.getName();
+        currentPlayer.deselectMyself();
+        currentPlayer = startingPlayer;
+        currentPlayer.selectMyself();
+        startGame.classList.add('hidden');
+        form.classList.add('hidden');
+        main.classList.remove('hidden');
+        restartGame.classList.remove('hidden');
+        Gameboard.setGameboard();
+        
+        //Log Marks
+        console.log(playerOne.getMark());
+        console.log(markTwo.innerHTML);
+    }
 
-    function startGame() {
-        gameNumber++;
+    function playAgain() {
+        startingPlayer = switchPlayer(startingPlayer);
         playerOne.changeMyMark();
         playerTwo.changeMyMark();
-        markOne.innerHTML = playerOne.getScore();
-        markTwo.innerHTML = playerTwo.getScore();
+        markOne.innerHTML = playerOne.getMark();
+        markTwo.innerHTML = playerTwo.getMark();
+        scoreOne.innerHTML = playerOne.getScore();
+        scoreTwo.innerHTML = playerTwo.getScore();
+        startTheGame();
+    }
+
+    //Switch Player
+    function switchPlayer(thisPlayer = currentPlayer) {
+        thisPlayer.deselectMyself();
+        if (thisPlayer === playerOne) {
+            thisPlayer = playerTwo;
+        } else {
+            thisPlayer = playerOne;
+        }
+        thisPlayer.selectMyself();
+        currentPlayer = thisPlayer;
+        return thisPlayer;
     }
 
     function endGame(mark, isTie){
         let endGameResult;
+        console.log(`Player 1 Mark: ${playerOne.getMark()}`)
 
         if (!isTie){
-            if (playerOne.getMark === mark){
-                endGameResult = 'win for Player 2';
-                winner = 'Player 2';
-                playerTwo.upMyScore();
-            } else {
-                endGameResult = 'win for Player 1';
-                winner = 'Player 1';
+            if (playerOne.getMark() === mark){
+                endGameResult = `It's a win for ${playerOne.getName()}!`;
                 playerOne.upMyScore();
+            } else {
+                endGameResult = `It's a win for ${playerTwo.getName()}!`;
+                playerTwo.upMyScore();
             }
         } else {
-            endGameResult = 'tie';
+            endGameResult = "It's a tie!";
         }
         
         tile.forEach((button) => {
             button.setAttribute('disabled', 'true');
         })
         gameResult.innerHTML = endGameResult;
-        scoreOneDisplay.innerHTML = playerOne.getScore();
-        scoreTwoDisplay.innerHTML = playerTwo.getScore();
+        playerOneSmallHeader.textContent = playerOne.getName();
+        playerTwoSmallHeader.textContent = playerTwo.getName();
+        scoreOneDisplay.textContent = playerOne.getScore();
+        scoreTwoDisplay.textContent = playerTwo.getScore();
         endGameModal.showModal();
+        Gameboard.renderGameboard(dialogTile);
     }
 
-    return {startGame, endGame};
+    return {startTheGame, switchPlayer, endGame, playAgain};
 })();
+
 
 //Gameboard
 const Gameboard = (() => {
-    const gameboardArr = [...Array(9).keys()];
+    let gameboardArr = [...Array(9).keys()];
     let mark = 'X';
+   
     markCount = 0;
+
+    function setGameboard(){
+        markCount = 0;
+        mark = 'X';
+        gameboardArr = [...Array(9).keys()];
+        tile.forEach((button)=>{
+            button.disabled = false;
+        })
+        renderGameboard(tile);
+    }
 
     function gameLogic(){
         let isWin = 0;
@@ -109,22 +246,33 @@ const Gameboard = (() => {
         }
         return isWin;
         }
-    
 
     function addMark(tileClicked, i){
-        console.log('run addMark');
-        tileClicked.innerHTML = mark;
         tileClicked.setAttribute('disabled', 'true');
         gameboardArr[i] = mark;
-        changeMark();
         markCount++;
         if (gameLogic()) {
             console.log('Win!');
-            game.endGame(mark, 0);
+            Game.endGame(mark, 0);
+            return;
         } else if (markCount === 9) {
             console.log('Finish');
-            game.endGame(mark, 1);
+            Game.endGame(mark, 1);
+            return;
         }
+        Game.switchPlayer();
+        changeMark();
+        renderGameboard(tile);
+    }
+    
+    function renderGameboard(tile){
+        tile.forEach((button, i)=>{
+            if(gameboardArr[i] === 'X' || gameboardArr[i]==='O') {
+                button.innerHTML = gameboardArr[i];
+            } else {
+                button.innerHTML = "";
+            }
+        })
     }
 
     function changeMark(){
@@ -135,14 +283,22 @@ const Gameboard = (() => {
         }
     }
 
-    return {addMark};
+    return {addMark, setGameboard, renderGameboard};
 })();
 
 //Play Again Button Clicked
 playAgain.addEventListener('click', () => {
     endGameModal.close();
-    game.startGame();
+    Game.playAgain();
 })
+Game.startTheGame(0); //Testing 
 
+//Attach listeners
+editIconOne.addEventListener('click', ()=>{playerOne.inputName()});
+editIconTwo.addEventListener('click', ()=>{playerTwo.inputName()});
 
-console.log(Gameboard);
+checkIconOne.addEventListener('click', ()=>{playerOne.setNewName()});
+checkIconTwo.addEventListener('click', ()=>{playerTwo.setNewName()});
+
+closeIconOne.addEventListener('click', ()=>{playerOne.closeNameInput()});
+closeIconTwo.addEventListener('click', ()=>{playerTwo.closeNameInput()});
