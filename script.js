@@ -1,5 +1,7 @@
 const main = document.querySelector('main');
-const form = document.querySelector('form');
+const startGameForm = document.querySelector('.start-game-form');
+const form = document.querySelectorAll('form');
+
 const tile = document.querySelectorAll('.tile');
 const dialogTile = document.querySelectorAll('.dialog-tile');
 const markOne = document.querySelector('.mark-o');
@@ -24,25 +26,22 @@ const nameBoxOne = document.querySelector('.name-box-one');
 const nameBoxTwo = document.querySelector('.name-box-two');
 const playerOneHeader = document.querySelector('.player-one');
 const playerTwoHeader = document.querySelector('.player-two');
-const editIconOne = document.querySelector('.edit-icon-one');
-const editIconTwo = document.querySelector('.edit-icon-two');
 
-const playerInputOne = document.querySelector('.player-input-one');
-const playerInputTwo = document.querySelector('.player-input-two');
+const nameInputFormOne = document.querySelector('.name-input-form-one');
+const nameInputFormTwo = document.querySelector('.name-input-form-two');
 const nameInputOne = document.querySelector('.input-name-one');
 const nameInputTwo = document.querySelector('.input-name-two');
-const closeIconOne = document.querySelector('.close-icon-one');
-const closeIconTwo = document.querySelector('.close-icon-two');
-const checkIconOne = document.querySelector('.check-icon-one');
-const checkIconTwo = document.querySelector('.check-icon-two');
+const closeIconOne = document.querySelector('.close-one');
+const closeIconTwo = document.querySelector('.close-two');
+const checkIconOne = document.querySelector('.check-one');
+const checkIconTwo = document.querySelector('.check-two');
 
 
-
-
+//Prevent Default Form Behaviour
+form.forEach((unit) => unit.addEventListener('submit', (e) => e.preventDefault()));
 
 //Trigger Game Start
-form.addEventListener('submit', (e)=> {
-    e.preventDefault();
+startGameForm.addEventListener('submit', () => {
     Game.startTheGame(0);
 })
 
@@ -73,11 +72,11 @@ const Player = (myMark, score, id) => {
     function inputName(){
         if(!id) {
             nameBoxOne.classList.add('hidden');
-            playerInputOne.classList.remove('hidden');
+            nameInputFormOne.classList.remove('hidden');
             nameInputOne.value = playerOneHeader.textContent;
         } else {
             nameBoxTwo.classList.add('hidden');
-            playerInputTwo.classList.remove('hidden');
+            nameInputFormTwo.classList.remove('hidden');
             nameInputTwo.value = playerTwoHeader.textContent;
         }
     }
@@ -86,22 +85,22 @@ const Player = (myMark, score, id) => {
         if(!id){
             name = nameInputOne.value;
             playerOneHeader.textContent = name;
-            playerInputOne.classList.add('hidden');
+            nameInputFormOne.classList.add('hidden');
             nameBoxOne.classList.remove('hidden');
         } else {
             name = nameInputTwo.value;
             playerTwoHeader.textContent = name;
-            playerInputTwo.classList.add('hidden');
+            nameInputFormTwo.classList.add('hidden');
             nameBoxTwo.classList.remove('hidden');
         }
     };
 
     function closeNameInput(){
         if(!id){
-            playerInputOne.classList.add('hidden');
+            nameInputFormOne.classList.add('hidden');
             nameBoxOne.classList.remove('hidden');
         } else {
-            playerInputTwo.classList.add('hidden');
+            nameInputFormTwo.classList.add('hidden');
             nameBoxTwo.classList.remove('hidden');
         }
     }
@@ -139,7 +138,7 @@ const Game = (()=>{
         currentPlayer = startingPlayer;
         currentPlayer.selectMyself();
         startGame.classList.add('hidden');
-        form.classList.add('hidden');
+        startGameForm.classList.add('hidden');
         main.classList.remove('hidden');
         restartGame.classList.remove('hidden');
         Gameboard.setGameboard();
@@ -175,7 +174,6 @@ const Game = (()=>{
 
     function endGame(mark, isTie){
         let endGameResult;
-        console.log(`Player 1 Mark: ${playerOne.getMark()}`)
 
         if (!isTie){
             if (playerOne.getMark() === mark){
@@ -203,6 +201,7 @@ const Game = (()=>{
 
     return {startTheGame, switchPlayer, endGame, playAgain};
 })();
+endGameModal.showModal();
 
 
 //Gameboard
@@ -265,10 +264,12 @@ const Gameboard = (() => {
         renderGameboard(tile);
     }
     
-    function renderGameboard(tile){
-        tile.forEach((button, i)=>{
-            if(gameboardArr[i] === 'X' || gameboardArr[i]==='O') {
-                button.innerHTML = gameboardArr[i];
+    function renderGameboard(tileType){
+        tileType.forEach((button, i)=>{
+            if(gameboardArr[i] === 'X') { 
+                button.innerHTML = `<img alt="x-icon" src="x_icon.png" width="70" height="70">`;
+            } else if(gameboardArr[i] === 'O'){
+                button.innerHTML = `<img alt="o-icon" src="o_icon.png" width="70" height="70"">`;
             } else {
                 button.innerHTML = "";
             }
@@ -293,9 +294,10 @@ playAgain.addEventListener('click', () => {
 })
 Game.startTheGame(0); //Testing 
 
+
 //Attach listeners
-editIconOne.addEventListener('click', ()=>{playerOne.inputName()});
-editIconTwo.addEventListener('click', ()=>{playerTwo.inputName()});
+nameBoxOne.addEventListener('click', ()=>{playerOne.inputName()});
+nameBoxTwo.addEventListener('click', ()=>{playerTwo.inputName()});
 
 checkIconOne.addEventListener('click', ()=>{playerOne.setNewName()});
 checkIconTwo.addEventListener('click', ()=>{playerTwo.setNewName()});

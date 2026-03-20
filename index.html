@@ -7,12 +7,15 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik+Doodle+Shadow&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>Tic-Tac-Toe</h1>
+    <header>
+        <h1>TIC-TAC-TOE</h1>
+        <button class="restart hidden">RESET</button>
+    </header>
     
-    <form>
+    <form class="start-game-form">
         <label for="name-one">First Player Name: </label><input id="name-one" type="text" name="name" placeholder="Player 1">
         <label for="name-two">Second Player Name:  </label><input id="name-two" type="text" name="name" placeholder="Player 2">
         <button type="submit" class="start-game">Start Game</button>
@@ -23,15 +26,15 @@
     <!-- Player One -->
     <div class="player one">
         <h2 class="player-name-one">
-            <span class="player-input-one hidden">
+            <form class="name-input-form-one hidden">
                 <input class="input-name-one" type="text" name="name">
-                <img class="close-icon-one" alt="close-icon" src="x_icon.svg">
-                <img class="check-icon-one" alt="check_icon" src="check_icon.svg">
-            </span>
-            <span class="name-box-one">
-                <span class="player-one">Player One </span>
-                <img alt="edit-icon" class="edit-icon-one" src="edit_icon.svg">
-            </span>
+                <button class="icon close-one" type="button"><img alt="close-icon" src="close_icon.svg"></button>
+                <button class="icon check-one" type="submit"><img alt="check_icon" src="check_icon.svg"></button>
+            </form>
+            <button class="name-box-one">
+                <span class="player-one">Player One</span>
+                <img alt="edit-icon" src="edit_icon.svg">
+            </button>
         </h2>
 
 
@@ -53,27 +56,33 @@
     <!-- Player Two -->
     <div class="player two">
         <h2 class="player-name-two">
-            <span class="player-input-two hidden">
+            <form class="name-input-form-two hidden">
                 <input class="input-name-two" type="text" name="name">
-                <img class="close-icon-two" alt="close-icon" src="x_icon.svg">
-                <img class="check-icon-two" alt="check_icon" src="check_icon.svg">
-            </span>
-            <span class="name-box-two">
+                <button class="icon close-two" type="button"><img alt="close-icon" src="close_icon.svg"></button>
+                <button class="icon check-two" type="submit"><img alt="check_icon" src="check_icon.svg"></button>
+            </form>
+            <button class="name-box-two">
                 <span class="player-two">Player Two</span>
-                <img alt="edit-icon" class="edit-icon-two" src="edit_icon.svg">
-            </span>
+                <img alt="edit-icon" src="edit_icon.svg">
+            </button>
         </h2>
         <p>Mark: <span class="mark-t">O</span></p>
         <p class="score">Score: <span class="score-t">0</span></p>
     </div>
     <dialog class="display-winner">
-        <h2 class="game-result"></h2>
-        <p>Score: </p>
-        <div>
-            <p><span class="p-one-name"></span>: <span class="p-one-score"></span></p>
-            <p><span class="p-two-name"></span>: <span class="p-two-score"></span></p>
+        <h2 class="game-result">It's a win for Player 1!</h2>
+        <div class="p-scores">
+            <div class="players">
+                <h3>Player: </h3>
+                <p><span class="p-one-name">Player 1</span></p>
+                <p><span class="p-two-name">Player 2</span></p>
+            </div>
+            <div class="scores">
+                <h3>Score: </h3>
+                <span class="p-one-score">5</span></p>
+                <span class="p-two-score">0</span></p>
+            </div>
         </div>
-        <button class="play-again">Play Again</button>
         <div class="dialog-gameboard">
             <div class="dialog-tile"></div>
             <div class="dialog-tile"></div>
@@ -85,9 +94,10 @@
             <div class="dialog-tile"></div>
             <div class="dialog-tile"></div>
         </div>
+        <button class="play-again">Play Again</button>
     </dialog>
     </main>
-    <button class="restart hidden">Restart ↺</button>
+    
     <script src="script.js"></script>
 </body>
 </html>
