@@ -261,34 +261,37 @@ main {
     border-right: 2px solid;
 }
 
-.p-scores {
-    display: flex;
-    justify-content: space-between;
-    border: 2px solid black; 
+table {
+    width: 100%;
     border-radius: 11px;
-    margin-bottom: 20px;
-    padding: 0 18px;
     background-color: rgb(29, 3, 90); 
     color: white;
+    margin-bottom: 20px;
+    border: 2px solid black;
+    border-spacing: 0;
+    padding: 15px;
+    font-size: 1.15rem;
 }
 
-h3 {
-    margin: 0;
-    margin-top: 15px;
+th, td {
+    padding: 0.4rem;
 }
 
-hr {
-    position: absolute;
-    width: 260px;
-    top: 453px;
-    left: 46px;
-    border: none;
-    border-bottom: 2px solid gray;
-    color: white;
-}
-
-.p-one-score, .p-two-score {
+td:nth-of-type(2) {
     text-align: center;
+}
+
+th:nth-of-type(1), td:nth-of-type(1) {
+    width: 80%;
+}
+
+.first-player td {
+    padding-top: 16px;
+}
+
+th {
+    text-align: left;
+    border-bottom: 2px solid gray;   
 }
 
 .play-again {

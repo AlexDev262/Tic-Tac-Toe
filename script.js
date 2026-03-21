@@ -142,10 +142,6 @@ const Game = (()=>{
         main.classList.remove('hidden');
         restartGame.classList.remove('hidden');
         Gameboard.setGameboard();
-        
-        //Log Marks
-        console.log(playerOne.getMark());
-        console.log(markTwo.innerHTML);
     }
 
     function playAgain() {
@@ -251,11 +247,9 @@ const Gameboard = (() => {
         gameboardArr[i] = mark;
         markCount++;
         if (gameLogic()) {
-            console.log('Win!');
             Game.endGame(mark, 0);
             return;
         } else if (markCount === 9) {
-            console.log('Finish');
             Game.endGame(mark, 1);
             return;
         }
@@ -292,7 +286,7 @@ playAgain.addEventListener('click', () => {
     endGameModal.close();
     Game.playAgain();
 })
-// Game.startTheGame(0); //Testing 
+//  Game.startTheGame(0); //Testing 
 
 
 //Attach listeners

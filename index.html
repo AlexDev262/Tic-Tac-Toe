@@ -82,20 +82,20 @@
             <div class="dialog-tile right-side"></div>
             <div class="dialog-tile"></div>
         </div>
-        <div class="p-scores">
-            <div class="players">
-                <h3>Player: </h3>
-                <p class="p-one-name">Player 1</p>
-                <p class="p-two-name">Player 2</p>
-            </div>
-            <hr>
-            <div class="scores">
-                <h3>Score: </h3>
-                <p class="p-one-score">5</p>
-                <p class="p-two-score">0</span></p>
-            </div>
-        </div>
-        
+        <table>
+            <tr>
+                <th>Player:</th>
+                <th>Score:</th>
+            </tr>
+            <tr class="first-player">
+                <td class="p-one-name">Player 1</td>
+                <td class="p-one-score">5</td>
+            </tr>
+            <tr>
+                <td class="p-two-name">Player 2</td>
+                <td class="p-two-score">0</td>
+            </tr>
+        </table>
         <button class="play-again">Play Again</button>
     </dialog>
     </main>
