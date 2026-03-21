@@ -1,16 +1,65 @@
 * {
     box-sizing: border-box;
-    /* outline: 1px solid; */
 }
 
 body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* border: 1px solid; */
     font-family: Inter;
     background-color:#0d1645;
     color: white;
+}
+
+/* INTRO */
+.start-game-form {
+   margin-top: 150px;
+   display: flex;
+   flex-direction: column;
+   border: none;
+   padding: 40px; 
+   border-radius: 15px;
+   background-color: #15458d;
+   font-size: 1.2rem;
+   font-weight: 600;
+}
+
+#name-one, #name-two {
+    background-color: rgb(139, 139, 240);
+    background-color: #3ea6ff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 5px 0 40px;
+    color: white;
+}
+
+#name-one::placeholder, #name-two::placeholder {
+    color: rgba(255, 255, 255, 0.518);
+}
+
+.start-game {
+    cursor: pointer;
+    width: 200px;
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgb(17, 203, 17);
+    color: white;
+    margin-top: 100px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    box-shadow: 4px 4px 0px 1px rgb(89, 33, 33);
+}
+
+.start-game:hover {
+    background-color: rgb(30, 211, 30);
+}
+
+.start-game:active {
+    box-shadow: 1px 1px 0px 1px rgb(89, 33, 33);
+    transform: translateX(3px) translateY(3px);
+    transition: all 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 /* HEADER */
@@ -21,7 +70,6 @@ header {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    background-color: #1a2350;
     background-color: #0d2e5e;
     align-items: center;
     box-shadow: 0 0 10px 0px rgba(0, 0, 0, 0.218);
@@ -53,44 +101,6 @@ h1 {
     box-shadow: 0 0 4px 1px;
 }
 
-/* INTRO */
-.start-game-form {
-   margin-top: 150px;
-   display: flex;
-   flex-direction: column;
-   border: none;
-   padding: 40px; 
-   border-radius: 15px;
-   background-color: #7d34aa;
-   font-size: 1.2rem;
-   font-weight: 600;
-}
-
-#name-one, #name-two {
-    background-color: rgb(139, 139, 240);
-    border: none;
-    border-radius: 5px;
-    padding: 10px;
-    margin: 5px 0 40px;
-    color: white;
-}
-
-.start-game {
-    cursor: pointer;
-    width: 200px;
-    height: 50px;
-    border-radius: 10px;
-    border: none;
-    background-color: rgb(17, 203, 17);
-    color: white;
-    margin-top: 100px;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
-.start-game:hover {
-    background-color: rgb(30, 211, 30);
-}
 /* MAIN */
 main {
     display: flex;
@@ -121,13 +131,9 @@ main {
     border: 2px solid orange;
 }
 
-.tile:disabled {
-    color: black;
-}
-
 /* PLAYER */
 .player {
-    border: 3px solid;
+    border: 2px solid;
     width: 20vw;
     height: 30vw;
     max-width: 200px;
@@ -135,14 +141,12 @@ main {
     border-radius: 10px;
     overflow: auto;
     padding: 0 20px;
-    background-color: rgb(29, 3, 90);
+    background-color: rgb(29, 3, 90); 
 }
 
 .player-name-one, .player-name-two {
     background-color: gray;
     border-radius: 8px;
-    
-    
 }
 
 .name-box-one, .name-box-two{
@@ -162,7 +166,6 @@ main {
 }
 
 .edit-icon-one, .edit-icon-two{
-    /* outline: 1px solid; */
     border: none;
     background-color: gray;
     cursor: pointer;
@@ -171,7 +174,6 @@ main {
 }
 
 .name-input-form-one, .name-input-form-two {
-    /* border: 1px solid; */
     display: flex;
     justify-content: space-evenly; 
     align-items: center;
@@ -203,6 +205,7 @@ main {
 .icon:focus {
     outline: 2px solid orange;
 }
+
 .selected {
     box-shadow: 0px 0px 6px 5px rgb(0, 72, 255);
 }
@@ -216,6 +219,7 @@ main {
     padding: 30px; 
     display: flex;
     flex-direction: column;
+    background-color: #15458d;
 }
 
 .display-winner::backdrop {
@@ -226,6 +230,7 @@ main {
 .game-result {
     margin: 0;
     margin-bottom: 50px;
+    color: white;
 }
 
 .dialog-gameboard {
@@ -237,21 +242,39 @@ main {
     grid-template-rows: repeat(3, 1fr);
     margin-bottom: 20px;
     border-radius: 12px;
+    background-color: #0d2e5e;
+    background-color: rgb(29, 3, 90);  
+}
+
+.dialog-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bottom-side {
+    border-bottom: 2px solid;
+}
+
+.right-side {
+    border-right: 2px solid;
 }
 
 .p-scores {
-    /* width: 70%; */
     display: flex;
     justify-content: space-between;
-    border: 2px solid; 
+    border: 2px solid black; 
     border-radius: 11px;
     margin-bottom: 20px;
     padding: 0 18px;
+    background-color: rgb(29, 3, 90); 
+    color: white;
 }
 
-.p-one-score, .p-two-score {
-    /* border: 1px solid; */
-    text-align: center;
+h3 {
+    margin: 0;
+    margin-top: 15px;
 }
 
 hr {
@@ -261,10 +284,15 @@ hr {
     left: 46px;
     border: none;
     border-bottom: 2px solid gray;
+    color: white;
+}
+
+.p-one-score, .p-two-score {
+    text-align: center;
 }
 
 .play-again {
-    width:  100px;
+    width: 100px;
     align-self: flex-end;
     border-radius: 4px;
     border: 2px solid;
@@ -277,29 +305,7 @@ hr {
     background-color: rgb(251, 72, 72);
 }
 
-.dialog-tile {
-    /border: 1px solid;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
 /* EXTRA */
 .hidden {
     display: none;
-}
-
-.bottom-side {
-    border-bottom: 2px solid;
-}
-
-.right-side {
-    border-right: 2px solid;
-}
-
-
-h3 {
-    margin: 0;
-    margin-top: 15px;
 }
