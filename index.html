@@ -28,12 +28,12 @@
         <h2 class="player-name-one">
             <form class="name-input-form-one hidden">
                 <input class="input-name-one" type="text" name="name">
-                <button class="icon close-one" type="button"><img alt="close-icon" src="close_icon.svg"></button>
-                <button class="icon check-one" type="submit"><img alt="check_icon" src="check_icon.svg"></button>
+                <button class="icon close-one" type="button"><img alt="close-icon" src="assets/close_icon.svg"></button>
+                <button class="icon check-one" type="submit"><img alt="check_icon" src="assets/check_icon.svg"></button>
             </form>
             <button class="name-box-one">
                 <span class="player-one">Player One</span>
-                <img alt="edit-icon" src="edit_icon.svg">
+                <img alt="edit-icon" src="assets/edit_icon.svg">
             </button>
         </h2>
 
@@ -58,12 +58,12 @@
         <h2 class="player-name-two">
             <form class="name-input-form-two hidden">
                 <input class="input-name-two" type="text" name="name">
-                <button class="icon close-two" type="button"><img alt="close-icon" src="close_icon.svg"></button>
-                <button class="icon check-two" type="submit"><img alt="check_icon" src="check_icon.svg"></button>
+                <button class="icon close-two" type="button"><img alt="close-icon" src="assets/close_icon.svg"></button>
+                <button class="icon check-two" type="submit"><img alt="check_icon" src="assets/check_icon.svg"></button>
             </form>
             <button class="name-box-two">
                 <span class="player-two">Player Two</span>
-                <img alt="edit-icon" src="edit_icon.svg">
+                <img alt="edit-icon" src="assets/edit_icon.svg">
             </button>
         </h2>
         <p>Mark: <span class="mark-t">O</span></p>
@@ -71,29 +71,31 @@
     </div>
     <dialog class="display-winner">
         <h2 class="game-result">It's a win for Player 1!</h2>
+        <div class="dialog-gameboard">
+            <div class="dialog-tile bottom-side right-side"></div>
+            <div class="dialog-tile bottom-side right-side"></div>
+            <div class="dialog-tile bottom-side"></div>
+            <div class="dialog-tile bottom-side right-side"></div>
+            <div class="dialog-tile bottom-side right-side"></div>
+            <div class="dialog-tile bottom-side"></div>
+            <div class="dialog-tile right-side"></div>
+            <div class="dialog-tile right-side"></div>
+            <div class="dialog-tile"></div>
+        </div>
         <div class="p-scores">
             <div class="players">
                 <h3>Player: </h3>
-                <p><span class="p-one-name">Player 1</span></p>
-                <p><span class="p-two-name">Player 2</span></p>
+                <p class="p-one-name">Player 1</p>
+                <p class="p-two-name">Player 2</p>
             </div>
+            <hr>
             <div class="scores">
                 <h3>Score: </h3>
-                <span class="p-one-score">5</span></p>
-                <span class="p-two-score">0</span></p>
+                <p class="p-one-score">5</p>
+                <p class="p-two-score">0</span></p>
             </div>
         </div>
-        <div class="dialog-gameboard">
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-            <div class="dialog-tile"></div>
-        </div>
+        
         <button class="play-again">Play Again</button>
     </dialog>
     </main>

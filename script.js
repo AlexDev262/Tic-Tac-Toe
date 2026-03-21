@@ -201,7 +201,7 @@ const Game = (()=>{
 
     return {startTheGame, switchPlayer, endGame, playAgain};
 })();
-endGameModal.showModal();
+// endGameModal.showModal();
 
 
 //Gameboard
@@ -267,9 +267,9 @@ const Gameboard = (() => {
     function renderGameboard(tileType){
         tileType.forEach((button, i)=>{
             if(gameboardArr[i] === 'X') { 
-                button.innerHTML = `<img alt="x-icon" src="x_icon.png" width="70" height="70">`;
+                button.innerHTML = `<img alt="x-icon" src="assets/x_icon.png" width="70" height="70">`;
             } else if(gameboardArr[i] === 'O'){
-                button.innerHTML = `<img alt="o-icon" src="o_icon.png" width="70" height="70"">`;
+                button.innerHTML = `<img alt="o-icon" src="assets/o_icon.png" width="70" height="70"">`;
             } else {
                 button.innerHTML = "";
             }
@@ -292,7 +292,7 @@ playAgain.addEventListener('click', () => {
     endGameModal.close();
     Game.playAgain();
 })
-Game.startTheGame(0); //Testing 
+// Game.startTheGame(0); //Testing 
 
 
 //Attach listeners
